@@ -1,6 +1,11 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { BOARD_SCOPE, boardOf, isMessageText } from "../src/group-board.ts";
+import {
+  BOARD_SCOPE,
+  boardOf,
+  canPost,
+  isMessageText,
+} from "../src/group-board.ts";
 
 const GROUP = "did:plc:group";
 const COACH = "did:plc:coach";
@@ -75,4 +80,12 @@ test("asks for access to boards, and nothing else", () => {
     BOARD_SCOPE,
     "space:no.demokratiloftet.group.board?authority=*&collection=no.demokratiloftet.group.message&action=read&action=create",
   );
+});
+
+test("only someone with a role that may write can post", () => {
+  const board = { writerRoles: ["admin", "coach"] };
+  assert.equal(canPost({ viewerRoles: ["coach", "member"] }, board), true);
+  assert.equal(canPost({ viewerRoles: ["member"] }, board), false);
+  assert.equal(canPost({ viewerRoles: [] }, board), false);
+  assert.equal(canPost({ viewerRoles: ["admin"] }, { writerRoles: [] }), false);
 });

@@ -14,20 +14,30 @@ the session (`account`) and for `publicFetch`, a `fetch` that refuses private ad
 
 ```ts
 import { publicFetch } from "atproto-identity";
-import { createGroup, groupsOf, postToBoard, readBoard } from "atproto-groups";
+import {
+  canPost,
+  createGroupHost,
+  postToBoard,
+  readBoard,
+} from "atproto-groups";
 
-// The groups the user is in, on one group host.
-const groups = await groupsOf("https://groups.example", account);
+// The groups the user is in, on one group host. Make the host once, and keep it.
+const host = createGroupHost({ url: "https://groups.example" }, publicFetch);
+const [group] = await host.groupsOf(account);
 
 // One group: its name, its members and their roles.
-const group = createGroup({ group: groups[0].did }, publicFetch);
 const view = await group.read(viewerDid, account);
 
 // Its message board.
 const where = await group.locate();
 const board = await readBoard(where, account);
-await postToBoard(where, account, { text: "Hello", important: false });
+if (board && view?.status === "member" && canPost(view, board)) {
+  await postToBoard(where, account, { text: "Hello", important: false });
+}
 ```
+
+Which group to show someone who is in several is up to the app. An app for one fixed group can
+use `createGroup({ group: "did:plc:…" }, publicFetch)` instead of a group host.
 
 Ask for access when the user logs in, by adding `GROUP_SCOPE` and `BOARD_SCOPE` to the OAuth
 scope. `transition:generic` doesn't cover spaces.

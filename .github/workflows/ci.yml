@@ -43,8 +43,8 @@ jobs:
 
       - run: pnpm run format:check
 
-      # Uncomment when first TypeScript source lands under packages/
-      # - run: pnpm run build
+      - run: pnpm run typecheck
 
-      # Uncomment when first test lands under test/
-      # - run: pnpm test
+      - run: pnpm run build
+
+      - run: pnpm test

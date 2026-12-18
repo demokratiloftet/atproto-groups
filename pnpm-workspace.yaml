@@ -1,4 +1,7 @@
-packages:
-  - packages/*
 allowBuilds:
   core-js: false
+overrides:
+  # GHSA-mrhx-c7xc-m3w5: zod DoS via oversized collection validation. Same
+  # override as in atproto-identity and the apps. Remove when upstream pins a
+  # safe version.
+  zod: "4.6.7"

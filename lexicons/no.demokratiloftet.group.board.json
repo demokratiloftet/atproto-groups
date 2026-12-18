@@ -1,0 +1,13 @@
+{
+  "lexicon": 1,
+  "id": "no.demokratiloftet.group.board",
+  "defs": {
+    "main": {
+      "type": "space",
+      "title": "Group messages",
+      "description": "Messages to the members of a group. The group's policy for the space says which roles read and write it.",
+      "key": "any",
+      "collections": ["no.demokratiloftet.group.message"]
+    }
+  }
+}

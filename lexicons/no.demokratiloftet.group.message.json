@@ -1,0 +1,28 @@
+{
+  "lexicon": 1,
+  "id": "no.demokratiloftet.group.message",
+  "defs": {
+    "main": {
+      "type": "record",
+      "description": "A message to a group, in its author's own repo in the group's board space.",
+      "key": "tid",
+      "record": {
+        "type": "object",
+        "required": ["text", "createdAt"],
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 20000,
+            "maxGraphemes": 2000
+          },
+          "important": {
+            "type": "boolean",
+            "description": "Whether to show the message as important."
+          },
+          "createdAt": { "type": "string", "format": "datetime" }
+        }
+      }
+    }
+  }
+}

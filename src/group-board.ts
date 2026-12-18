@@ -124,9 +124,18 @@ export async function readBoard(
 }
 
 /**
- * Posts as `account`, in their own repo. Check first that a role of theirs is
- * in `writerRoles`: their PDS keeps a message by anyone, but the group host
- * shows nobody one by someone who may not post.
+ * Whether the person who read `group` may post to its `board`: whether a role
+ * they hold is one that may.
+ */
+export const canPost = (
+  { viewerRoles }: { viewerRoles: string[] },
+  { writerRoles }: Pick<Board, "writerRoles">,
+): boolean => viewerRoles.some((role) => writerRoles.includes(role));
+
+/**
+ * Posts as `account`, in their own repo. Check `canPost` first: their PDS
+ * keeps a message by anyone, but the group host shows nobody one by someone
+ * who may not post.
  */
 export async function postToBoard(
   { did, didResolver, fetch }: GroupLocation,

@@ -1,0 +1,53 @@
+// The groups that someone is in on one group host, ready to read.
+
+import {
+  type Account,
+  type Group,
+  type GroupConfig,
+  type GroupSummary,
+  createGroup,
+  groupsOf,
+} from "./groups.ts";
+
+/** Where the group host is, and how to reach it. From the operator's config. */
+export type GroupHostConfig = {
+  /** The group host's address, e.g. `https://groups.example`. */
+  url: string;
+} & Pick<GroupConfig, "plcUrl" | "loopbackHost">;
+
+/** A group someone is in, and the means to read it as them. */
+export type HostedGroup = GroupSummary & Pick<Group, "read" | "locate">;
+
+/** A group host, for apps whose users are in different groups, or several. */
+export function createGroupHost(
+  { url, ...config }: GroupHostConfig,
+  /** Must refuse private addresses: see `createGroup`. */
+  publicFetch: typeof globalThis.fetch,
+) {
+  // Kept, because each remembers the DID documents it has looked up.
+  const groups = new Map<string, Group>();
+  function groupAt(did: string): Group {
+    let group = groups.get(did);
+    if (!group) {
+      group = createGroup({ ...config, group: did }, publicFetch);
+      groups.set(did, group);
+    }
+    return group;
+  }
+
+  return {
+    /**
+     * The groups that the user signed in as `account` is in, in no particular
+     * order. Being listed gives no access: the group host still decides what
+     * they may read of each.
+     */
+    async groupsOf(account: Account): Promise<HostedGroup[]> {
+      return (await groupsOf(url, account)).map((summary) => {
+        const { read, locate } = groupAt(summary.did);
+        return { ...summary, read, locate };
+      });
+    },
+  };
+}
+
+export type GroupHost = ReturnType<typeof createGroupHost>;

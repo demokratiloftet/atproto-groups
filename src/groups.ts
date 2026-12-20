@@ -36,6 +36,8 @@ export type GroupMember = {
   handle?: string;
   /** The display names of the member's roles. */
   roles: string[];
+  /** The keys of the same roles, in the same order. */
+  roleKeys: string[];
   /** Whether the member has confirmed the membership in their own repo. */
   confirmed: boolean;
 };
@@ -350,10 +352,11 @@ export function createGroup(
         name: await readName(did, account),
         viewerRoles: self.roleKeys,
         members: await Promise.all(
-          found.map(async ({ did, roles, confirmed }) => ({
+          found.map(async ({ did, roles, roleKeys, confirmed }) => ({
             did,
             handle: await handleOf(did),
             roles,
+            roleKeys,
             confirmed,
           })),
         ),

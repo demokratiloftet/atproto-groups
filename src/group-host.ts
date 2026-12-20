@@ -8,6 +8,12 @@ import {
   createGroup,
   groupsOf,
 } from "./groups.ts";
+import {
+  type JoinStatus,
+  admitMember,
+  removeMember,
+  requestJoin,
+} from "./membership.ts";
 
 /** Where the group host is, and how to reach it. From the operator's config. */
 export type GroupHostConfig = {
@@ -47,6 +53,35 @@ export function createGroupHost(
         return { ...summary, read, locate };
       });
     },
+
+    /**
+     * Asks for whoever `account` is signed in as to join `group`, a DID. Safe
+     * to repeat: someone waiting keeps waiting, and a member stays one.
+     */
+    requestJoin: (account: Account, group: string): Promise<JoinStatus> =>
+      requestJoin(url, account, group),
+
+    /**
+     * Lets `member`, who has asked to join, into `group` with `roles`, besides
+     * the role `member` that everyone has. `account` is whoever lets them in,
+     * and needs a role in the group that may.
+     */
+    admitMember: (
+      account: Account,
+      group: string,
+      member: string,
+      roles: string[] = [],
+    ): Promise<void> => admitMember(url, account, group, member, roles),
+
+    /**
+     * Puts `member` out of `group`, as `account`, who needs a role in it that
+     * may. They can ask to join again.
+     */
+    removeMember: (
+      account: Account,
+      group: string,
+      member: string,
+    ): Promise<void> => removeMember(url, account, group, member),
   };
 }
 

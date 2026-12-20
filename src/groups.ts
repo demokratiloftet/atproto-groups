@@ -6,6 +6,7 @@ import { createDidResolver } from "@atproto-labs/did-resolver";
 import { Client, XrpcResponseError } from "@atproto/lex-client";
 import { l } from "@atproto/lex-schema";
 import { SpaceReader, delegationTokenProviderFor } from "@atproto/lex-space";
+import { answer, authorize } from "./host-request.ts";
 
 type Did = `did:${string}:${string}`;
 
@@ -189,8 +190,6 @@ export async function membersOf(
 /** A group someone is in, as their group host lists it. */
 export type GroupSummary = { did: string; handle: string; name?: string };
 
-const serverDescription = l.object({ did: l.string({ format: "did" }) });
-const serviceToken = l.object({ token: l.string() });
 const actorGroups = l.object({
   groups: l.array(
     l.object({
@@ -202,20 +201,6 @@ const actorGroups = l.object({
 });
 
 const GET_ACTOR_GROUPS = "org.atgrp.internal.getActorGroups";
-
-/** The body of `res`, if it is an answer of the shape `schema` describes. */
-async function answer<T>(
-  res: Response,
-  schema: {
-    safeParse(input: unknown): { success: true; value: T } | { success: false };
-  },
-  what: string,
-): Promise<T> {
-  if (!res.ok) throw new Error(`${what} failed: ${res.status}`);
-  const parsed = schema.safeParse(await res.json());
-  if (!parsed.success) throw new Error(`${what} gave an unexpected answer`);
-  return parsed.value;
-}
 
 /**
  * The groups that the user signed in as `account` is in, on the group host at
@@ -231,33 +216,15 @@ export async function groupsOf(
   account: Account,
   fetch: typeof globalThis.fetch = globalThis.fetch,
 ): Promise<GroupSummary[]> {
-  const agent = new Client(account).agent;
-  const actor = agent.did;
+  const actor = new Client(account).agent.did;
   if (!actor) throw new TypeError("The account must be signed in");
-
-  const describe = new URL("/xrpc/com.atproto.server.describeServer", host);
-  const { did: hostDid } = await answer(
-    await fetch(describe),
-    serverDescription,
-    "Describing the group host",
-  );
-
-  const auth = new URLSearchParams({ aud: hostDid, lxm: GET_ACTOR_GROUPS });
-  const { token } = await answer(
-    await agent.fetchHandler(
-      `/xrpc/com.atproto.server.getServiceAuth?${auth}`,
-      {
-        method: "GET",
-      },
-    ),
-    serviceToken,
-    "Getting a service token",
-  );
 
   const list = new URL(`/xrpc/${GET_ACTOR_GROUPS}`, host);
   list.searchParams.set("actor", actor);
   const { groups } = await answer(
-    await fetch(list, { headers: { authorization: `Bearer ${token}` } }),
+    await fetch(list, {
+      headers: await authorize(host, account, GET_ACTOR_GROUPS, fetch),
+    }),
     actorGroups,
     "Listing groups",
   );

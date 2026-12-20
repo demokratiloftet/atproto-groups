@@ -15,6 +15,7 @@ export {
   type HostedGroup,
   createGroupHost,
 } from "./group-host.ts";
+export { type JoinStatus } from "./membership.ts";
 export {
   type Board,
   type BoardMessage,

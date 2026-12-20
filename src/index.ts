@@ -16,6 +16,12 @@ export {
   createGroupHost,
 } from "./group-host.ts";
 export {
+  type Entitlement,
+  type RemovedLapsed,
+  type Skipped,
+} from "./lapsed.ts";
+export { type JoinStatus } from "./membership.ts";
+export {
   type Board,
   type BoardMessage,
   BOARD_KEY,
@@ -26,3 +32,9 @@ export {
   postToBoard,
   readBoard,
 } from "./group-board.ts";
+export {
+  type DueMembership,
+  type HeldRole,
+  type MembershipRule,
+  membershipsFor,
+} from "./rules.ts";

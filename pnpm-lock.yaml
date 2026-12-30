@@ -18,8 +18,8 @@ importers:
         specifier: 0.7.4
         version: 0.7.4
       '@atproto/lex-schema':
-        specifier: 0.4.1
-        version: 0.4.1
+        specifier: 0.4.3
+        version: 0.4.3
       '@atproto/lex-space':
         specifier: 0.1.2
         version: 0.1.2
@@ -76,6 +76,10 @@ packages:
     resolution: {integrity: sha512-6YZEBboH173tn2drWhiTMe1q5bCrkEJXwFOOLWQW0+7RqRn3qdMlo3YzorLE2rBNSkcezXNKGqCaBq+xn5Ylsg==}
     engines: {node: '>=22'}
 
+  '@atproto/lex-data@0.1.13':
+    resolution: {integrity: sha512-UBcGlNgrAJZ+5QCD5VqwMZAI39ApBuLCtCb2pdWpbHeu3saOuN07xLgRNAeG0I+N0E4mG5gOc7Wb017iUp2bcQ==}
+    engines: {node: '>=22'}
+
   '@atproto/lex-json@0.2.0':
     resolution: {integrity: sha512-Qel0Q7/Ujy8FogJz6uKpGGL6tX7X/4rfjdlUTEQEr3t8qrQqi9PhZh3DBkKwltjE6rzXbqBUD0sROjBgc3TqVQ==}
     engines: {node: '>=22'}
@@ -84,8 +88,8 @@ packages:
     resolution: {integrity: sha512-vbsbiYLRYUhdalQABZCwrZ7v6jVpoMw54toShk4EcvoHfkPceMX+wP9BGRBsCpOmqVW4NRux5ilUxULtLDHXPg==}
     engines: {node: '>=22'}
 
-  '@atproto/lex-schema@0.4.1':
-    resolution: {integrity: sha512-f9Nz/63w7lsolMtKTkyiwQ1BXa0tujWx2usUwhiCdOudHEuBwM5dYVzQLzvI7aF6K0XtAXpKS99ryHOB0+maKg==}
+  '@atproto/lex-schema@0.4.3':
+    resolution: {integrity: sha512-1Y+sAqKlJnT1xYUwZDS6OIWMwmgSyK0IIzrLZ8ZbJdlbz9q9teYPGrAyKLUaCMc4q5MItB31xafq3snfGH5+zQ==}
     engines: {node: '>=22'}
 
   '@atproto/lex-space@0.1.2':
@@ -285,6 +289,9 @@ packages:
   unicode-segmenter@0.14.5:
     resolution: {integrity: sha512-jHGmj2LUuqDcX3hqY12Ql+uhUTn8huuxNZGq7GvtF6bSybzH3aFgedYu/KTzQStEgt1Ra2F3HxadNXsNjb3m3g==}
 
+  unicode-segmenter@0.17.3:
+    resolution: {integrity: sha512-hKZwqBjJDmqNrq1+LjDxck1qLzJFcLLJM2Xq92ORRHOuau6GSHeELmn+uyk6zNH1CK9mogrUJGP9WJCJUQXMAw==}
+
   ws@8.23.3:
     resolution: {integrity: sha512-ezVYJPCegmCKBHT601xMRCmEkPIfkpOPwDjbAtrqG2JTYl5BlJgC5EUDoHRCq81oSMoqA0Tr0S4pns1xtL+PSg==}
     engines: {node: '>=10.0.0'}
@@ -344,7 +351,7 @@ snapshots:
     dependencies:
       '@atproto/lex-data': 0.1.12
       '@atproto/lex-rpc': 0.3.4
-      '@atproto/lex-schema': 0.4.1
+      '@atproto/lex-schema': 0.4.3
       tslib: 2.9.1
     transitivePeerDependencies:
       - bufferutil
@@ -356,9 +363,15 @@ snapshots:
       tslib: 2.9.1
       unicode-segmenter: 0.14.5
 
+  '@atproto/lex-data@0.1.13':
+    dependencies:
+      multiformats: 13.4.2
+      tslib: 2.9.1
+      unicode-segmenter: 0.17.3
+
   '@atproto/lex-json@0.2.0':
     dependencies:
-      '@atproto/lex-data': 0.1.12
+      '@atproto/lex-data': 0.1.13
       tslib: 2.9.1
 
   '@atproto/lex-rpc@0.3.4':
@@ -366,16 +379,16 @@ snapshots:
       '@atproto/lex-cbor': 0.1.12
       '@atproto/lex-data': 0.1.12
       '@atproto/lex-json': 0.2.0
-      '@atproto/lex-schema': 0.4.1
+      '@atproto/lex-schema': 0.4.3
       '@atproto/ws-client': 0.2.4
       tslib: 2.9.1
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
 
-  '@atproto/lex-schema@0.4.1':
+  '@atproto/lex-schema@0.4.3':
     dependencies:
-      '@atproto/lex-data': 0.1.12
+      '@atproto/lex-data': 0.1.13
       '@atproto/syntax': 0.8.0
       '@standard-schema/spec': 1.1.0
       tslib: 2.9.1
@@ -390,7 +403,7 @@ snapshots:
       '@atproto/lex-cbor': 0.1.12
       '@atproto/lex-client': 0.7.4
       '@atproto/lex-data': 0.1.12
-      '@atproto/lex-schema': 0.4.1
+      '@atproto/lex-schema': 0.4.3
       '@atproto/space': 0.1.1
       '@atproto/syntax': 0.8.0
       tslib: 2.9.1
@@ -403,7 +416,7 @@ snapshots:
       '@atproto/crypto': 0.5.9
       '@atproto/lex-cbor': 0.1.12
       '@atproto/lex-data': 0.1.12
-      '@atproto/lex-schema': 0.4.1
+      '@atproto/lex-schema': 0.4.3
       '@atproto/star': 0.1.1
       '@atproto/syntax': 0.8.0
       '@noble/hashes': 1.8.2
@@ -412,7 +425,7 @@ snapshots:
   '@atproto/star@0.1.1':
     dependencies:
       '@atproto/lex-cbor': 0.1.12
-      '@atproto/lex-data': 0.1.12
+      '@atproto/lex-data': 0.1.13
 
   '@atproto/syntax@0.8.0':
     dependencies:
@@ -544,6 +557,8 @@ snapshots:
   undici-types@7.24.6: {}
 
   unicode-segmenter@0.14.5: {}
+
+  unicode-segmenter@0.17.3: {}
 
   ws@8.23.3: {}
 
